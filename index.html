@@ -3,71 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Physics Sandbox — Play with Matter</title>
+<title>HomeBudget — Household Budget Planner</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>Physics Sandbox</h1>
-  <p class="tagline">Pour, burn, build, throw. A complete offline physics toy.</p>
-  <div class="stats">
-    <span id="stat-particles">Particles: 0</span>
-    <span id="stat-bodies">Bodies: 0</span>
-    <span id="stat-fps">FPS: 0</span>
-    <span id="stat-state">Running</span>
+<header class="topbar">
+  <div class="brand"><span class="logo">◈</span> HomeBudget</div>
+  <div class="month-nav">
+    <button id="prevMonth" aria-label="Previous month">‹</button>
+    <input type="month" id="monthPicker">
+    <button id="nextMonth" aria-label="Next month">›</button>
+  </div>
+  <div class="actions">
+    <button id="loadSample" class="ghost">Load sample data</button>
+    <button id="exportCsv" class="ghost">Export CSV</button>
+    <button id="clearAll" class="ghost danger">Clear all</button>
   </div>
 </header>
 
+<div id="alertBanner" class="alert hidden"></div>
+
 <main>
-  <section class="toolbar" aria-label="Tools">
-    <h2>Materials</h2>
-    <div class="tool-grid" id="material-tools">
-      <button data-tool="sand" class="tool active">🟡 Sand</button>
-      <button data-tool="water" class="tool">💧 Water</button>
-      <button data-tool="oil" class="tool">🛢️ Oil</button>
-      <button data-tool="fire" class="tool">🔥 Fire</button>
-      <button data-tool="wood" class="tool">🪵 Wood</button>
-      <button data-tool="stone" class="tool">🪨 Stone</button>
-      <button data-tool="wall" class="tool">🧱 Wall</button>
-      <button data-tool="smoke" class="tool">💨 Smoke</button>
-      <button data-tool="erase" class="tool">🧽 Eraser</button>
-    </div>
-
-    <h2>Rigid bodies</h2>
-    <div class="tool-grid">
-      <button data-tool="box" class="tool">📦 Spawn Box</button>
-      <button data-tool="ball" class="tool">⚽ Spawn Ball</button>
-      <button data-tool="grab" class="tool">✋ Grab / Throw</button>
-    </div>
-
-    <h2>Brush</h2>
-    <label>Size <input type="range" id="brush-size" min="1" max="24" value="6"> <span id="brush-size-val">6</span></label>
-    <label>Gravity <input type="range" id="gravity" min="-10" max="20" value="10"> <span id="gravity-val">1.0g</span></label>
-
-    <h2>Scenes</h2>
-    <div class="tool-grid">
-      <button id="preset-aquarium" class="tool">🐠 Aquarium</button>
-      <button id="preset-volcano" class="tool">🌋 Volcano</button>
-      <button id="preset-playground" class="tool">🎢 Playground</button>
-      <button id="preset-rain" class="tool">🌧️ Rain &amp; Fire</button>
-    </div>
-
-    <h2>Controls</h2>
-    <div class="tool-grid">
-      <button id="btn-pause" class="tool wide">⏸ Pause</button>
-      <button id="btn-step" class="tool wide">⏭ Step frame</button>
-      <button id="btn-clear" class="tool wide danger">🗑 Clear everything</button>
-    </div>
-    <p class="hint">Keys: Space = pause · C = clear · 1–9 = materials · B = box · G = grab</p>
+  <section class="cards">
+    <div class="card"><h3>Total income</h3><p id="sumIncome" class="money in">$0.00</p></div>
+    <div class="card"><h3>Total expenses</h3><p id="sumExpense" class="money out">$0.00</p></div>
+    <div class="card"><h3>Balance</h3><p id="sumBalance" class="money">$0.00</p></div>
+    <div class="card"><h3>Savings rate</h3><p id="sumRate" class="money">—</p></div>
   </section>
 
-  <section class="stage">
-    <canvas id="game" width="960" height="600" aria-label="Physics sandbox canvas"></canvas>
-    <p class="hint">Paint with the mouse. Drag boxes and balls with Grab to throw them. Fire burns wood and oil; sand sinks in water; oil floats.</p>
+  <div class="grid">
+    <section class="panel">
+      <h2>Add transaction</h2>
+      <form id="txForm">
+        <label>Type
+          <select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select>
+        </label>
+        <label>Amount <input type="number" id="txAmount" min="0.01" step="0.01" required placeholder="0.00"></label>
+        <label>Category <select id="txCategory"></select></label>
+        <label>Date <input type="date" id="txDate" required></label>
+        <label>Note <input type="text" id="txNote" maxlength="80" placeholder="e.g. Weekly groceries"></label>
+        <button type="submit" class="primary">Add transaction</button>
+      </form>
+      <h2>Monthly budget goals</h2>
+      <form id="budgetForm" class="inline">
+        <select id="budgetCategory"></select>
+        <input type="number" id="budgetAmount" min="0" step="1" placeholder="Monthly limit">
+        <button type="submit" class="primary">Set</button>
+      </form>
+      <div id="budgetList"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Spending by category</h2>
+      <div class="chart-row">
+        <svg id="donut" width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Expense donut chart"></svg>
+        <div id="legend" class="legend"></div>
+      </div>
+      <h2>Income vs expenses (last 6 months)</h2>
+      <canvas id="barChart" width="640" height="260"></canvas>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Transactions <span id="txCount" class="muted"></span></h2>
+    <div class="inline filters">
+      <input type="search" id="txSearch" placeholder="Search notes or category…">
+      <select id="txFilter"><option value="all">All types</option><option value="income">Income only</option><option value="expense">Expenses only</option></select>
+    </div>
+    <table>
+      <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th class="r">Amount</th><th></th></tr></thead>
+      <tbody id="txBody"></tbody>
+    </table>
+    <p id="emptyMsg" class="muted hidden">No transactions for this month yet. Add one above or load the sample data.</p>
   </section>
 </main>
-
-<footer><p>100% offline · No network requests · No external dependencies · MIT licensed</p></footer>
-<script src="game.js"></script>
+<footer class="muted center">HomeBudget runs 100% offline. Your data never leaves this browser — it is stored only in localStorage.</footer>
+<script src="app.js"></script>
 </body>
 </html>
