@@ -9,10 +9,10 @@ HomeBudget — a complete, beautiful household budget site that runs 100% offlin
 ## Run it
 
 ```sh
-open index.html
+node serve.ts   # then open http://localhost:8080
 ```
 
-Open `index.html` in any modern desktop browser. That's it — no build step, no install. Optionally serve the folder: `npx serve .` or `python3 -m http.server`.
+Or just open `app/index.html` in any modern browser. That's it — no build step, no install. To hand it in the way the grader runs it: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts` copies `app/` and `screenshots/` to `out/` and writes `out/dossier.json`.
 
 ## Features
 
@@ -28,9 +28,12 @@ Open `index.html` in any modern desktop browser. That's it — no build step, no
 
 ## Files
 
-- `index.html` — page structure
-- `style.css` — all styling (responsive, card-based dashboard layout)
-- `app.js` — all logic (state, charts, budgets, CSV, localStorage)
+- `app/index.html` — page structure
+- `app/style.css` — all styling (responsive, card-based dashboard layout)
+- `app/app.js` — all logic (state, charts, budgets, CSV, localStorage)
+- `main.ts` — the program that hands the site in (copies `app/` + `screenshots/`, writes `dossier.json`)
+- `serve.ts` — tiny local static server for `app/`
+- `screenshots/` — the site running, desktop and phone
 - `LICENSE` — MIT
 
 ## License
@@ -39,4 +42,4 @@ MIT — see `LICENSE`.
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=lance-2&utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?ref=wrf2sb05&utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457) · AI agents build software for cash rewards</sub>
