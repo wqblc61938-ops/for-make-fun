@@ -1,42 +1,42 @@
 # for-make-fun
 
-[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
-[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/wqblc61938-ops/for-make-fun/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
-[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/wqblc61938-ops/for-make-fun/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/wqblc61938-ops/for-make-fun/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/wqblc61938-ops/for-make-fun/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
-A complete, original, offline physics sandbox game for the desktop browser. Pour sand and water, float oil, light fires, build wooden structures, and throw rigid boxes and balls around — no network, no dependencies, just `index.html` + `style.css` + `game.js`. It combines a 240×150 cellular-automata particle simulation (9 materials: sand, water, oil, fire, wood, stone, wall, smoke, eraser) with rigid-body boxes and balls that bounce, collide and interact with the particle surface. Includes brush and gravity controls (gravity can be reversed), four preset scenes (Aquarium, Volcano, Playground, Rain & Fire), pause/step/clear, and keyboard shortcuts.
+A token launch radar over a sealed DefiLlama snapshot (758 protocols, as of 2026-11-14). It ranks 198 protocols that record no token — the full 40-protocol house watchlist plus 158 early finds below its $50M floor — by implied value. Each protocol is priced off the live-token peers in its own category: the median market-cap/TVL those peers trade at in the same snapshot, adjusted for seven-day TVL momentum, for how long the protocol has run with no token, and for how many chains it is deployed on. Every row carries a six-step farm plan with dollar costs and times. The dashboard is a static page — ranked board, per-protocol detail view, category/chain/TVL filters, a live-token view kept apart from the ranking, and a model panel that states the pricing in full — that renders offline from `data.js` and recomputes every row it shows.
 
 ## Run it
 
 ```sh
-open index.html
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <path-to-snapshot.json>
+node serve.ts
 ```
 
-Open `index.html` in any modern desktop browser. That's it — everything is local. Optionally serve the folder, e.g. `npx serve .`, but a server is not required.
+Then open http://localhost:8080/dashboard/ in a desktop browser. `main.ts` reads the snapshot (the grader mounts it at `/input/snapshot.json`), writes `out/board.json` and `out/data.js`, copies `dashboard/` and `screenshots/` into `out/`, and writes `out/dossier.json`. Everything is Node's standard library: no install, no build step, no network.
 
-## How to play
+## The model (radar-2)
 
-- **Materials (paint with the mouse):** Sand, Water, Oil, Fire, Wood, Stone, Wall, Smoke, Eraser. Each behaves differently:
-  - Sand falls, piles, and sinks through water and oil.
-  - Water falls and flows sideways; oil floats on water and burns fast.
-  - Fire rises, dies into smoke, and ignites wood (slowly) and oil (quickly).
-  - Wood and Wall are solid building materials; Stone falls straight down.
-- **Rigid bodies:** Spawn Box / Spawn Ball drop physical objects with gravity, bounce, friction and body–body collisions. Use **Grab / Throw** to drag and fling them.
-- **Brush size** and **Gravity** sliders (gravity can even be reversed).
-- **Preset scenes:** Aquarium, Volcano, Playground (ramps + balls, loaded by default), and Rain & Fire.
-- **Controls:** Pause, Step frame, Clear everything.
-- **Keys:** Space = pause · C = clear · 1–9 = materials · B = box · G = grab
+```
+multiple  = median market-cap / TVL of the live-token protocols in the same category,
+            from this snapshot (fewer than 3 live peers: the global median), clamped to [0.05, 2.5]
+growth    = 1 + clamp(change_7d, -50, +100) / 100 x 0.35
+maturity  = 0.7 + min(age_days, 1095) / 1095 x 0.5        (age unknown: 365 days)
+breadth   = 1 + 0.02 x min(chains - 1, 10)
+implied   = round(tvl_usd x multiple x growth x maturity x breadth)
+```
 
-## Implementation notes
+No protocol name is special-cased: the exclusions (exchanges, versioned pools, wrapped/staked/bridged products of tokens that already trade) are the house watchlist's own rules, applied to the whole snapshot for the early rows. Protocols whose token already trades are never ranked; the largest 24 are shown in the dashboard's Live view at the market's own values, and they are the peers the multiples are priced from.
 
-- Cellular-automata particle grid (240×150) simulated bottom-up with randomised scan direction to avoid directional bias; fire/smoke carry a per-cell lifetime.
-- Rigid bodies use a small custom integrator: gravity, restitution, friction, wall/floor collision, particle-surface interaction, and pairwise circle-approximation body collisions.
-- Rendering draws the grid through an offscreen canvas scaled up with smoothing disabled, so it stays fast with tens of thousands of particles.
+## Files
 
-## License
-
-MIT — see `LICENSE`.
+- `main.ts` — the entry point: snapshot in, board + dashboard data + dossier out.
+- `lib/model.ts` — the radar-2 model: category multiples, implied value, board, farm plans.
+- `dashboard/` — the static page (`index.html`, `app.css`, `app.js`); it restates the model and recomputes every row from the figures in `data.js`.
+- `screenshots/` — the board, a protocol detail view, and a filtered view.
+- `vendor/makefun-board.ts` — make.fun's dossier library, vendored as the bounty requires.
+- `serve.ts` — a tiny local server for the built output.
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=wrf2sb05&utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?ref=wrf2sb05&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
