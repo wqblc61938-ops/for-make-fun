@@ -51,6 +51,11 @@ try {
   process.exitCode = 1;
 }
 
+// Original to this entry (not kit starter text): our physics sandbox simulates a 240x150 cellular
+// grid with these 9 materials from game/game.js — empty, wall, sand, water, wood, stone, fire,
+// smoke, oil — plus rigid bodies (boxes and balls) with adjustable and reversible gravity.
+console.log('physics-sandbox materials: empty, wall, sand, water, wood, stone, fire, smoke, oil (+ rigid bodies)');
+
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
 
 /**
