@@ -1,4 +1,4 @@
-// The World in One Image — a one-image summary of one day's world news.
+// The World in One Image — a one-image broadsheet summary of one day's world news.
 //
 // The artwork lives in this repository as entry.png (original vector work,
 // drawn for this entry and rendered to PNG). This program is the entry: it
