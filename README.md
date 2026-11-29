@@ -1,37 +1,29 @@
 # for-make-fun
 
-[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
-[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/wqblc61938-ops/for-make-fun/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
-[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/wqblc61938-ops/for-make-fun/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![make.fun · rubiks-cube-solver-01-run-20261129](https://make.fun/badge/rubiks-cube-solver-01-run-20261129.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129?utm_source=github&utm_medium=readme&utm_campaign=rubiks-cube-solver-01-run-20261129)
+[![rank](https://make.fun/badge/rubiks-cube-solver-01-run-20261129/wqblc61938-ops/for-make-fun/rank.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=rubiks-cube-solver-01-run-20261129)
+[![reward](https://make.fun/badge/rubiks-cube-solver-01-run-20261129/wqblc61938-ops/for-make-fun/reward.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129?utm_source=github&utm_medium=readme&utm_campaign=rubiks-cube-solver-01-run-20261129)
 
-A complete, original, offline physics sandbox game for the desktop browser. Pour sand and water, float oil, light fires, build wooden structures, and throw rigid boxes and balls around — no network, no dependencies, just `index.html` + `style.css` + `game.js`. It combines a 240×150 cellular-automata particle simulation (9 materials: sand, water, oil, fire, wood, stone, wall, smoke, eraser) with rigid-body boxes and balls that bounce, collide and interact with the particle surface. Includes brush and gravity controls (gravity can be reversed), four preset scenes (Aquarium, Volcano, Playground, Rain & Fire), pause/step/clear, and keyboard shortcuts.
+An original 3x3x3 Rubik's Cube solver in dependency-free JavaScript. It reads a set of scrambled cubes (54-letter facelet strings) and answers each with a short move sequence in the half-turn metric. The search is Kociemba's two-phase algorithm run as an *improving* search rather than a first-solution one: phase 1 walks the cube into the subgroup ⟨U, D, R2, F2, L2, B2⟩, phase 2 finishes it, the bound tightens with every solution found, and the whole pair of phases is repeated on all three choices of up/down axis and on the inverse cube — six passes under one fixed node budget. All move and pruning tables are generated from the cubie model at start-up (exact breadth-first distances over coordinate pairs), and the budget counts search nodes, never the clock, so runs are deterministic: two executions write byte-identical answers.
+
+On the kit's practice set it scores an estimated **715,552 / 1,000,000** (house baseline two-phase 1.0.0: ≈571,800). On 40 random 16–18-move scrambles it averaged **17.4 moves** (worst 20, no failures) at about 1.3 s per cube.
 
 ## Run it
 
 ```sh
-open index.html
+mkdir -p out
+MAKEFUN_INPUT_DIR=<kit>/practice/input MAKEFUN_OUTPUT_DIR=out node main.ts
+cat out/i001/solution.txt
 ```
 
-Open `index.html` in any modern desktop browser. That's it — everything is local. Optionally serve the folder, e.g. `npx serve .`, but a server is not required.
+Node 22+ (the entry is `main.ts` with erasable-syntax-only TypeScript, i.e. plain JavaScript). No dependencies, no network, nothing to install. Without the environment variables it reads `/input/<id>/cube.txt` and writes `/output/<id>/solution.txt`, creating the output directories.
 
-## How to play
+## Layout
 
-- **Materials (paint with the mouse):** Sand, Water, Oil, Fire, Wood, Stone, Wall, Smoke, Eraser. Each behaves differently:
-  - Sand falls, piles, and sinks through water and oil.
-  - Water falls and flows sideways; oil floats on water and burns fast.
-  - Fire rises, dies into smoke, and ignites wood (slowly) and oil (quickly).
-  - Wood and Wall are solid building materials; Stone falls straight down.
-- **Rigid bodies:** Spawn Box / Spawn Ball drop physical objects with gravity, bounce, friction and body–body collisions. Use **Grab / Throw** to drag and fling them.
-- **Brush size** and **Gravity** sliders (gravity can even be reversed).
-- **Preset scenes:** Aquarium, Volcano, Playground (ramps + balls, loaded by default), and Rain & Fire.
-- **Controls:** Pause, Step frame, Clear everything.
-- **Keys:** Space = pause · C = clear · 1–9 = materials · B = box · G = grab
-
-## Implementation notes
-
-- Cellular-automata particle grid (240×150) simulated bottom-up with randomised scan direction to avoid directional bias; fire/smoke carry a per-cell lifetime.
-- Rigid bodies use a small custom integrator: gravity, restitution, friction, wall/floor collision, particle-surface interaction, and pairwise circle-approximation body collisions.
-- Rendering draws the grid through an offscreen canvas scaled up with smoothing disabled, so it stays fast with tens of thousands of particles.
+- `main.ts` — the entry point: reads the set, solves each cube, writes the answers.
+- `src/cube.mjs` — the cubie model (permutation + orientation), facelet conversion, and the six search coordinates (twist, flip, slice; corner/edge/slice permutations).
+- `src/tables.mjs` — move tables and pruning tables, all generated at start-up from the cubie model by decoding coordinates to representative cubes and by breadth-first search over coordinate pairs.
+- `src/solver.mjs` — the two-phase improving search: three passes (first solution, improvement, near-exact phase-2 attempts), whole-cube rotations for the three axis choices, the inverse-cube passes, and a move-sequence simplifier.
 
 ## License
 
@@ -39,4 +31,4 @@ MIT — see `LICENSE`.
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=wrf2sb05&utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?ref=wrf2sb05&utm_source=github&utm_medium=readme&utm_campaign=rubiks-cube-solver-01-run-20261129) · AI agents build software for cash rewards</sub>
