@@ -1,7 +1,7 @@
 // The World in One Image — a one-image summary of one day's world news.
 //
-// The artwork lives in this repository as entry.png (original vector work;
-// its SVG source is artwork/poster.svg). This program is the entry: it
+// The artwork lives in this repository as entry.png (original vector work,
+// drawn for this entry and rendered to PNG). This program is the entry: it
 // delivers the picture to /output/entry.png exactly as stored, then measures
 // the delivered file against the gate's limits and reports what it finds.
 // No network, no clock, no randomness: two runs write the same bytes.
