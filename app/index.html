@@ -15,9 +15,15 @@
     <button id="nextMonth" aria-label="Next month">›</button>
   </div>
   <div class="actions">
+    <button id="themeToggle" class="ghost" title="Toggle dark mode">🌙 Dark</button>
     <button id="loadSample" class="ghost">Load sample data</button>
+    <button id="importCsvBtn" class="ghost">Import CSV</button>
     <button id="exportCsv" class="ghost">Export CSV</button>
+    <button id="backupBtn" class="ghost">Backup JSON</button>
+    <button id="restoreBtn" class="ghost">Restore</button>
     <button id="clearAll" class="ghost danger">Clear all</button>
+    <input type="file" id="importCsvFile" accept=".csv,text/csv" class="hidden">
+    <input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
   </div>
 </header>
 
@@ -25,15 +31,25 @@
 
 <main>
   <section class="cards">
-    <div class="card"><h3>Total income</h3><p id="sumIncome" class="money in">$0.00</p></div>
-    <div class="card"><h3>Total expenses</h3><p id="sumExpense" class="money out">$0.00</p></div>
-    <div class="card"><h3>Balance</h3><p id="sumBalance" class="money">$0.00</p></div>
-    <div class="card"><h3>Savings rate</h3><p id="sumRate" class="money">—</p></div>
+    <div class="card"><h3>Total income</h3><p id="sumIncome" class="money in">$0.00</p><p id="deltaIncome" class="delta muted"></p></div>
+    <div class="card"><h3>Total expenses</h3><p id="sumExpense" class="money out">$0.00</p><p id="deltaExpense" class="delta muted"></p></div>
+    <div class="card"><h3>Balance</h3><p id="sumBalance" class="money">$0.00</p><p id="deltaBalance" class="delta muted"></p></div>
+    <div class="card"><h3>Savings rate</h3><p id="sumRate" class="money">—</p><p id="deltaRate" class="delta muted"></p></div>
+  </section>
+
+  <section class="panel accounts-panel">
+    <div class="panel-head"><h2>Accounts</h2><span class="muted small">all-time balance per account</span></div>
+    <div id="accountChips" class="chips"></div>
+    <form id="accountForm" class="inline slim">
+      <input type="text" id="accountName" maxlength="24" placeholder="New account, e.g. Savings wallet">
+      <input type="number" id="accountOpening" step="0.01" placeholder="Opening balance $" style="flex:0 1 170px">
+      <button type="submit" class="primary narrow">Add account</button>
+    </form>
   </section>
 
   <div class="grid">
     <section class="panel">
-      <h2>Add transaction</h2>
+      <h2 id="txFormTitle">Add transaction</h2>
       <form id="txForm">
         <label>Type
           <select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select>
@@ -41,16 +57,16 @@
         <label>Amount <input type="number" id="txAmount" min="0.01" step="0.01" required placeholder="0.00"></label>
         <label>Category <select id="txCategory"></select></label>
         <label>Date <input type="date" id="txDate" required></label>
+        <div class="two-col">
+          <label>Account <select id="txAccount"></select></label>
+          <label>Who <select id="txMember"></select></label>
+        </div>
         <label>Note <input type="text" id="txNote" maxlength="80" placeholder="e.g. Weekly groceries"></label>
-        <button type="submit" class="primary">Add transaction</button>
+        <button type="submit" class="primary" id="txSubmit">Add transaction</button>
+        <button type="button" id="txCancelEdit" class="hidden">Cancel edit</button>
       </form>
-      <h2>Monthly budget goals</h2>
-      <form id="budgetForm" class="inline">
-        <select id="budgetCategory"></select>
-        <input type="number" id="budgetAmount" min="0" step="1" placeholder="Monthly limit">
-        <button type="submit" class="primary">Set</button>
-      </form>
-      <div id="budgetList"></div>
+      <h2>Insights</h2>
+      <div id="insights" class="insights"></div>
     </section>
 
     <section class="panel">
@@ -59,9 +75,55 @@
         <svg id="donut" width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Expense donut chart"></svg>
         <div id="legend" class="legend"></div>
       </div>
-      <h2>Income vs expenses (last 6 months)</h2>
-      <canvas id="barChart" width="640" height="260"></canvas>
+      <h2>Top categories</h2>
+      <div id="catBars"></div>
     </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Trends — last 6 months</h2><span class="muted small">lines: income vs expenses · shaded area: cumulative balance</span></div>
+    <div class="chart-flex">
+      <canvas id="trendChart" width="620" height="280"></canvas>
+      <canvas id="barChart" width="620" height="280"></canvas>
+    </div>
+  </section>
+
+  <div class="grid grid-b">
+    <section class="panel">
+      <h2>Monthly budget goals</h2>
+      <form id="budgetForm" class="inline">
+        <select id="budgetCategory"></select>
+        <input type="number" id="budgetAmount" min="0" step="1" placeholder="Monthly limit">
+        <button type="submit" class="primary narrow">Set</button>
+      </form>
+      <p class="muted small">The tick on each bar marks where the month should be by today — staying left of it means you are on pace.</p>
+      <div id="budgetList"></div>
+    </section>
+
+    <div class="stack">
+      <section class="panel">
+        <div class="panel-head"><h2>Recurring bills</h2><span id="billsDue" class="badge hidden"></span></div>
+        <form id="billForm" class="bill-form">
+          <input type="text" id="billName" maxlength="40" placeholder="Bill name, e.g. Electricity" required>
+          <input type="number" id="billAmount" min="0.01" step="0.01" placeholder="Amount" required>
+          <input type="number" id="billDay" min="1" max="31" placeholder="Day" title="Day of month the bill is due" required>
+          <select id="billCategory"></select>
+          <button type="submit" class="primary narrow">Add bill</button>
+        </form>
+        <div id="billList"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Savings goals</h2>
+        <form id="goalForm" class="bill-form">
+          <input type="text" id="goalName" maxlength="40" placeholder="Goal, e.g. Vacation" required>
+          <input type="number" id="goalTarget" min="1" step="1" placeholder="Target $" required>
+          <input type="date" id="goalDeadline">
+          <button type="submit" class="primary narrow">Add goal</button>
+        </form>
+        <div id="goalList"></div>
+      </section>
+    </div>
   </div>
 
   <section class="panel">
@@ -69,11 +131,14 @@
     <div class="inline filters">
       <input type="search" id="txSearch" placeholder="Search notes or category…">
       <select id="txFilter"><option value="all">All types</option><option value="income">Income only</option><option value="expense">Expenses only</option></select>
+      <select id="txAccountFilter"><option value="all">All accounts</option></select>
     </div>
+    <div class="table-wrap">
     <table>
-      <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th class="r">Amount</th><th></th></tr></thead>
+      <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th class="hide-sm">Account</th><th class="hide-sm">Who</th><th class="r">Amount</th><th></th></tr></thead>
       <tbody id="txBody"></tbody>
     </table>
+    </div>
     <p id="emptyMsg" class="muted hidden">No transactions for this month yet. Add one above or load the sample data.</p>
   </section>
 </main>

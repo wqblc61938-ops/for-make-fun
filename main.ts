@@ -47,12 +47,17 @@ try {
 }
 
 // Original to this entry (not kit starter text): HomeBudget is a fully offline household budget
-// planner living in app/ — income and expense tracking across 15 categories, a monthly budget
-// goal per expense category whose progress bar turns amber at 80% and red when exceeded, an
-// overspend alert banner with exact amounts, an SVG donut of spending by category plus a Canvas
-// bar chart of income vs expenses over the last 6 months, localStorage persistence, one-click
-// CSV export and one-click realistic sample data. No server, no network, no libraries.
-console.log('homebudget: offline household budget planner — 15 categories, budget goals with 80%/over alerts, SVG donut + Canvas charts, localStorage, CSV export');
+// planner living in app/ — income and expense tracking across 16 categories with accounts and
+// household members on every transaction, monthly budget goals whose progress bars carry a
+// pace-of-month tick and turn amber at 80% and red when exceeded, an overspend + bills-due
+// alert banner, recurring bills with due-date badges and one-click mark-paid, savings goals
+// with progress and monthly-needed hints, an insights panel (projected month-end spend, daily
+// average, top category, biggest expense, top spender), an SVG donut, top-category bars, a
+// Canvas 6-month trend chart (income/expense lines over a cumulative-balance area) and a
+// grouped bar chart, month-over-month deltas on every summary card, dark mode, CSV import and
+// export, JSON backup and restore, localStorage persistence, and one-click sample data that
+// fills six months of realistic household history. No server, no network, no libraries.
+console.log('homebudget v2: offline household budget planner — budgets with pace ticks, bills, goals, accounts, insights, trend charts, dark mode, CSV/JSON import+export');
 
 // ---- dossier refusals: this block is the same in every make.fun site kit's main.ts ----
 
