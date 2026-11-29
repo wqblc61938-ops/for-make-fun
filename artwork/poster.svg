@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<rect x="0" y="0" width="1024" height="1024" fill="#1a1a2e"/>
+<rect x="10" y="10" width="1004" height="1004" fill="#f7f1e1"/>
+<text x="34" y="66" font-family="Noto Sans, sans-serif" font-size="30" font-weight="900" fill="#1a1a2e" text-anchor="start" letter-spacing="3">THE WORLD IN ONE IMAGE</text>
+<text x="990" y="66" font-family="Noto Sans, sans-serif" font-size="17" font-weight="700" fill="#5a5342" text-anchor="end" letter-spacing="2">THE DAY’S NEWS, IN A SINGLE PICTURE</text>
+<rect x="30" y="80" width="964" height="5" fill="#b3232a"/>
+<text x="34" y="128" font-family="Noto Sans, sans-serif" font-size="30" font-weight="900" fill="#b3232a" text-anchor="start" letter-spacing="6">SUNDAY</text>
+<text x="990" y="126" font-family="Noto Sans, sans-serif" font-size="17" font-weight="700" fill="#5a5342" text-anchor="end" letter-spacing="2">TEN STORIES · FIVE CONTINENTS · ONE DAY</text>
+<text x="32" y="196" font-family="Noto Sans, sans-serif" font-size="88" font-weight="900" fill="#1a1a2e" text-anchor="start" letter-spacing="0">29 NOVEMBER 2026</text>
+<rect x="30" y="212" width="964" height="7" fill="#1a1a2e"/>
+<rect x="30" y="224" width="964" height="2.5" fill="#1a1a2e"/>
+<rect x="30" y="238" width="964" height="236" fill="#14264a"/>
+<rect x="30" y="238" width="964" height="6" fill="#e8a33d"/>
+<g transform="translate(66, 296) scale(1.9)"><path d="M4 22 Q28 12 56 15 L68 19 L58 25 Q30 28 12 27 Z" fill="#f2e8d5"/>
+        <path d="M10 21 L16 9 L23 9 L20 20 Z" fill="#f2e8d5"/>
+        <path d="M30 26 L42 26 L52 38 L40 38 Z" fill="#f2e8d5"/>
+        <g fill="#e8a33d">
+          <path d="M22 36 q5 1 4 8 q-1 6 -5 8 q-4 -3 -4 -9 q0 -6 5 -7 Z"/><path d="M19 33 l2 4 M26 33 l-1 4" stroke="#e8a33d" stroke-width="2.4"/>
+          <path d="M44 40 q5 1 4 8 q-1 6 -5 8 q-4 -3 -4 -9 q0 -6 5 -7 Z"/><path d="M41 37 l2 4 M48 37 l-1 4" stroke="#e8a33d" stroke-width="2.4"/>
+        </g>
+        <path d="M4 68 V56 l9 -6 v6 l7 -5 v17 Z M46 68 V54 l8 -6 v6 l6 -4 v18 Z" fill="#f2e8d5"/></g>
+<text x="226" y="286" font-family="Noto Sans, sans-serif" font-size="21" font-weight="900" fill="#e8a33d" text-anchor="start" letter-spacing="3">LEAD STORY · MYANMAR</text>
+<text x="226" y="334" font-family="Noto Sans, sans-serif" font-size="40" font-weight="900" fill="#ffffff" text-anchor="start" letter-spacing="0">MYANMAR JUNTA BOMBS</text>
+<text x="226" y="379.6" font-family="Noto Sans, sans-serif" font-size="40" font-weight="900" fill="#ffffff" text-anchor="start" letter-spacing="0">WEDDING &amp; SCHOOL —</text>
+<text x="226" y="425.2" font-family="Noto Sans, sans-serif" font-size="40" font-weight="900" fill="#ffffff" text-anchor="start" letter-spacing="0">AT LEAST 41 DEAD</text>
+<text x="226" y="454" font-family="Noto Sans, sans-serif" font-size="20" font-weight="400" fill="#c9d4ea" text-anchor="start" letter-spacing="0">Air strikes hit a Shan State celebration and a Magway classroom</text>
+<rect x="30" y="490" width="313.3333333333333" height="160" fill="#fffdf6" stroke="#1a1a2e" stroke-width="2.5"/>
+<rect x="30" y="490" width="313.3333333333333" height="27" fill="#c2570b"/>
+<text x="42" y="510" font-family="Noto Sans, sans-serif" font-size="15.5" font-weight="900" fill="#ffffff" text-anchor="start" letter-spacing="1.6">UKRAINE WAR · LIBYA</text>
+<g transform="translate(40, 540) scale(0.78)"><path d="M40 18 L62 26 L56 36 L38 32 Z" fill="#1a1a2e" transform="rotate(18 50 27)"/>
+        <path d="M8 40 L30 40 L26 50 L12 50 Z" fill="#c2570b"/>
+        <rect x="15" y="33" width="9" height="7" fill="#c2570b"/>
+        <path d="M4 58 Q12 53 20 58 T36 58 T52 58 T68 58" stroke="#1a1a2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M30 44 Q44 40 52 30" stroke="#c2570b" stroke-width="3.5" fill="none" stroke-dasharray="5 5"/></g>
+<text x="106" y="554" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Sea drones sink</text>
+<text x="106" y="582.06" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Russian ship</text>
+<text x="106" y="610.12" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">‘Mercury’ in</text>
+<text x="106" y="638.18" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Benghazi port</text>
+<rect x="355.3333333333333" y="490" width="313.3333333333333" height="160" fill="#fffdf6" stroke="#1a1a2e" stroke-width="2.5"/>
+<rect x="355.3333333333333" y="490" width="313.3333333333333" height="27" fill="#1565c0"/>
+<text x="367.3333333333333" y="510" font-family="Noto Sans, sans-serif" font-size="15.5" font-weight="900" fill="#ffffff" text-anchor="start" letter-spacing="1.6">ASIA · TAIWAN VOTES</text>
+<g transform="translate(365.3333333333333, 540) scale(0.78)"><circle cx="36" cy="36" r="4.5" fill="#1565c0"/>
+        <g fill="none" stroke="#1a1a2e" stroke-width="3.5">
+        <ellipse cx="36" cy="36" rx="26" ry="10"/>
+        <ellipse cx="36" cy="36" rx="26" ry="10" transform="rotate(60 36 36)"/>
+        <ellipse cx="36" cy="36" rx="26" ry="10" transform="rotate(120 36 36)"/></g></g>
+<text x="431.3333333333333" y="554" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Taiwan’s DPP wins</text>
+<text x="431.3333333333333" y="582.06" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">10 of 22 seats;</text>
+<text x="431.3333333333333" y="610.12" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">voters scrap</text>
+<text x="431.3333333333333" y="638.18" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">‘nuclear-free’ rule</text>
+<rect x="680.6666666666666" y="490" width="313.3333333333333" height="160" fill="#fffdf6" stroke="#1a1a2e" stroke-width="2.5"/>
+<rect x="680.6666666666666" y="490" width="313.3333333333333" height="27" fill="#37474f"/>
+<text x="692.6666666666666" y="510" font-family="Noto Sans, sans-serif" font-size="15.5" font-weight="900" fill="#ffffff" text-anchor="start" letter-spacing="1.6">BRITAIN · CYBERATTACK</text>
+<g transform="translate(690.6666666666666, 540) scale(0.78)"><rect x="10" y="10" width="52" height="40" rx="5" fill="#1a1a2e"/>
+        <text x="36" y="42" font-family="Noto Sans, sans-serif" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">£</text>
+        <path d="M46 50 l5 6 l-4 5 l6 5" stroke="#37474f" stroke-width="3.5" fill="none" stroke-linejoin="round"/></g>
+<text x="756.6666666666666" y="554" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Cyberattack hits</text>
+<text x="756.6666666666666" y="582.06" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Britain’s £340bn</text>
+<text x="756.6666666666666" y="610.12" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">welfare system</text>
+<rect x="30" y="662" width="313.3333333333333" height="160" fill="#fffdf6" stroke="#1a1a2e" stroke-width="2.5"/>
+<rect x="30" y="662" width="313.3333333333333" height="27" fill="#b3232a"/>
+<text x="42" y="682" font-family="Noto Sans, sans-serif" font-size="15.5" font-weight="900" fill="#ffffff" text-anchor="start" letter-spacing="1.6">RUSSIA · EARTHQUAKE</text>
+<g transform="translate(40, 712) scale(0.78)"><path d="M6 30 L20 30 L26 20 L34 38 L40 26 L48 34 L66 34" stroke="#1a1a2e" stroke-width="4.5" fill="none"/>
+        <path d="M10 62 L24 44 L30 54 L38 42 L46 54 L54 46 L64 62 Z" fill="#b3232a"/>
+        <path d="M30 62 L34 52 L38 62" stroke="#fff" stroke-width="3" fill="none"/></g>
+<text x="106" y="726" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Magnitude 6.7</text>
+<text x="106" y="754.06" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">quake strikes</text>
+<text x="106" y="782.12" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Kamchatka coast</text>
+<rect x="355.3333333333333" y="662" width="313.3333333333333" height="160" fill="#fffdf6" stroke="#1a1a2e" stroke-width="2.5"/>
+<rect x="355.3333333333333" y="662" width="313.3333333333333" height="27" fill="#0f766e"/>
+<text x="367.3333333333333" y="682" font-family="Noto Sans, sans-serif" font-size="15.5" font-weight="900" fill="#ffffff" text-anchor="start" letter-spacing="1.6">GULF OF ADEN · HIJACK</text>
+<g transform="translate(365.3333333333333, 712) scale(0.78)"><path d="M8 46 L64 46 L56 58 L16 58 Z" fill="#1a1a2e"/>
+        <rect x="28" y="36" width="16" height="8" fill="#1a1a2e"/>
+        <path d="M52 6 L66 30 H38 Z" fill="#0f766e"/>
+        <rect x="50" y="15" width="4" height="8" fill="#fff"/><circle cx="52" cy="27" r="2.2" fill="#fff"/></g>
+<text x="431.3333333333333" y="726" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Gunmen hijack</text>
+<text x="431.3333333333333" y="754.06" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">cargo ship in</text>
+<text x="431.3333333333333" y="782.12" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">the Gulf of Aden</text>
+<rect x="680.6666666666666" y="662" width="313.3333333333333" height="160" fill="#fffdf6" stroke="#1a1a2e" stroke-width="2.5"/>
+<rect x="680.6666666666666" y="662" width="313.3333333333333" height="27" fill="#5b3a8e"/>
+<text x="692.6666666666666" y="682" font-family="Noto Sans, sans-serif" font-size="15.5" font-weight="900" fill="#ffffff" text-anchor="start" letter-spacing="1.6">ISRAEL · POLITICS</text>
+<g transform="translate(690.6666666666666, 712) scale(0.78)"><circle cx="36" cy="38" r="26" fill="none" stroke="#1a1a2e" stroke-width="6"/>
+        <path d="M36 22 V38 L50 44" stroke="#5b3a8e" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <rect x="28" y="4" width="16" height="7" rx="2" fill="#1a1a2e"/></g>
+<text x="756.6666666666666" y="726" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Eisenkot gives</text>
+<text x="756.6666666666666" y="754.06" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Likud 24 hours;</text>
+<text x="756.6666666666666" y="782.12" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">unity talks set</text>
+<text x="756.6666666666666" y="810.18" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">for Sunday</text>
+<rect x="30" y="834" width="313.3333333333333" height="160" fill="#fffdf6" stroke="#1a1a2e" stroke-width="2.5"/>
+<rect x="30" y="834" width="313.3333333333333" height="27" fill="#8e2455"/>
+<text x="42" y="854" font-family="Noto Sans, sans-serif" font-size="15.5" font-weight="900" fill="#ffffff" text-anchor="start" letter-spacing="1.6">AFRICA · KENYA</text>
+<g transform="translate(40, 884) scale(0.78)"><path d="M36 4 C44 16 54 24 54 40 a18 18 0 0 1 -36 0 C18 26 28 18 36 4 Z" fill="#8e2455"/>
+        <path d="M36 30 C41 37 45 41 45 48 a9 9 0 0 1 -18 0 C27 41 32 36 36 30 Z" fill="#fff" opacity="0.85"/></g>
+<text x="106" y="898" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Cult leader</text>
+<text x="106" y="926.06" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">convicted after</text>
+<text x="106" y="954.12" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">100+ followers</text>
+<text x="106" y="982.18" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">starve to death</text>
+<rect x="355.3333333333333" y="834" width="313.3333333333333" height="160" fill="#fffdf6" stroke="#1a1a2e" stroke-width="2.5"/>
+<rect x="355.3333333333333" y="834" width="313.3333333333333" height="27" fill="#2e7d32"/>
+<text x="367.3333333333333" y="854" font-family="Noto Sans, sans-serif" font-size="15.5" font-weight="900" fill="#ffffff" text-anchor="start" letter-spacing="1.6">US · BANK FAILURE</text>
+<g transform="translate(365.3333333333333, 884) scale(0.78)"><path d="M8 26 L36 10 L64 26 Z" fill="#1a1a2e"/>
+        <g fill="#1a1a2e"><rect x="13" y="30" width="6" height="24"/><rect x="25" y="30" width="6" height="24"/><rect x="41" y="30" width="6" height="24"/><rect x="53" y="30" width="6" height="24"/></g>
+        <rect x="8" y="56" width="56" height="6" fill="#1a1a2e"/>
+        <path d="M24 34 L48 50 M48 34 L24 50" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/></g>
+<text x="431.3333333333333" y="898" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Biggest US bank</text>
+<text x="431.3333333333333" y="926.06" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">failure since 2024:</text>
+<text x="431.3333333333333" y="954.12" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">United Fidelity</text>
+<text x="431.3333333333333" y="982.18" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">seized by officials</text>
+<rect x="680.6666666666666" y="834" width="313.3333333333333" height="160" fill="#fffdf6" stroke="#1a1a2e" stroke-width="2.5"/>
+<rect x="680.6666666666666" y="834" width="313.3333333333333" height="27" fill="#6d4c41"/>
+<text x="692.6666666666666" y="854" font-family="Noto Sans, sans-serif" font-size="15.5" font-weight="900" fill="#ffffff" text-anchor="start" letter-spacing="1.6">VATICAN · US MIDTERMS</text>
+<g transform="translate(690.6666666666666, 884) scale(0.78)"><rect x="8" y="16" width="56" height="40" rx="4" fill="#1a1a2e"/>
+        <path d="M10 20 L36 40 L62 20" stroke="#fff" stroke-width="4.5" fill="none"/>
+        <path d="M36 2 v12 M30 8 h12" stroke="#6d4c41" stroke-width="4.5" stroke-linecap="round"/></g>
+<text x="756.6666666666666" y="898" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">Pope Leo XIV to</text>
+<text x="756.6666666666666" y="926.06" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">vote by mail in</text>
+<text x="756.6666666666666" y="954.12" font-family="Noto Sans, sans-serif" font-size="23" font-weight="700" fill="#1a1a2e" text-anchor="start" letter-spacing="0">US midterms</text>
+</svg>
