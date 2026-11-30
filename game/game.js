@@ -3,13 +3,15 @@
    No network, no dependencies. Grid particles + rigid boxes/balls. */
 
 // ---------- Grid materials ----------
-const EMPTY=0, WALL=1, SAND=2, WATER=3, WOOD=4, STONE=5, FIRE=6, SMOKE=7, OIL=8;
-const NAMES={sand:SAND,water:WATER,oil:OIL,fire:FIRE,wood:WOOD,stone:STONE,wall:WALL,smoke:SMOKE};
+const EMPTY=0, WALL=1, SAND=2, WATER=3, WOOD=4, STONE=5, FIRE=6, SMOKE=7, OIL=8, ACID=9, STEAM=10, POWDER=11, ICE=12;
+const NAMES={sand:SAND,water:WATER,oil:OIL,fire:FIRE,wood:WOOD,stone:STONE,wall:WALL,smoke:SMOKE,acid:ACID,steam:STEAM,powder:POWDER,ice:ICE};
 const COLORS={
   [SAND]:['#e8c766','#dcb84a','#f2d67c'], [WATER]:['#2f7fe0','#2a6fc4','#3f8df0'],
   [OIL]:['#5b4326','#4c371f','#6d532f'], [WOOD]:['#8a5a2b','#7a4e24','#9c6a35'],
   [STONE]:['#8d939e','#7c828d','#a0a6b1'], [WALL]:['#b0492f','#9c3f27','#c2573a'],
   [FIRE]:['#ff7a1a','#ffb01a','#ff4d00'], [SMOKE]:['#6b7280','#5b6270','#7d8494'],
+  [ACID]:['#7ee82e','#63cc1f','#97f24d'], [STEAM]:['#cfd8e3','#bcc9d8','#e2eaf3'],
+  [POWDER]:['#3a3f46','#2f3339','#484e57'], [ICE]:['#a8dcf0','#8fd0ea','#c2e8f7'],
 };
 const canvas=document.getElementById('game');
 const ctx=canvas.getContext('2d');
@@ -45,7 +47,7 @@ function stepBodies(g){
     // collide with solid particles (wall/wood/stone): sample below
     const gx=Math.floor(b.x/CELL), gy=Math.floor((b.y+ry+2)/CELL);
     const below=get(gx,gy);
-    if(below===WALL||below===WOOD||below===STONE){ b.vy=Math.min(b.vy,0)*-0.3; b.vx*=0.9; b.y-=1; }
+    if(below===WALL||below===WOOD||below===STONE||below===ICE){ b.vy=Math.min(b.vy,0)*-0.3; b.vx*=0.9; b.y-=1; }
     // splash particles aside
     if(below===WATER||below===OIL||below===SAND){ b.vy*=0.94; b.vx*=0.97; }
   }
@@ -68,13 +70,20 @@ function stepParticles(){
     for(let xi=0;xi<GW;xi++){
       const x=dir===1?xi:GW-1-xi;
       const v=get(x,y); if(v===EMPTY||v===WALL||v===WOOD) continue;
-      if(v===SAND||v===STONE){
+      if(v===ICE){ // static, but melts drip by drip next to fire
+        for(const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]){ if(get(x+dx,y+dy)===FIRE&&Math.random()<0.05){ set(x,y,WATER); break; } }
+        continue; }
+      if(v===SAND||v===STONE||v===POWDER){
         const maxFall=v===STONE?1:1;
         if(get(x,y+1)===EMPTY||get(x,y+1)===WATER||get(x,y+1)===OIL||get(x,y+1)===FIRE){ swap(x,y,x,y+1); }
         else { const d=Math.random()<0.5?-1:1;
           if((get(x+d,y+1)===EMPTY||get(x+d,y+1)===WATER)&&get(x+d,y)===EMPTY) swap(x,y,x+d,y+1); }
         void maxFall;
-      } else if(v===WATER||v===OIL){
+      } else if(v===WATER||v===OIL||v===ACID){
+        if(v===ACID){ // corrode a neighbouring solid or grain, often consuming the acid
+          for(const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]){ const n=get(x+dx,y+dy);
+            if((n===WOOD||n===STONE||n===WALL||n===SAND||n===ICE)&&Math.random()<0.02){ set(x+dx,y+dy,EMPTY); if(Math.random()<0.5) set(x,y,EMPTY); break; } }
+          if(get(x,y)!==ACID) continue; }
         if(get(x,y+1)===EMPTY||(v===OIL&&get(x,y+1)===WATER)){ swap(x,y,x,y+1); }
         else { const d=Math.random()<0.5?-1:1;
           if(get(x+d,y+1)===EMPTY&&get(x+d,y)===EMPTY) swap(x,y,x+d,y+1);
@@ -86,11 +95,13 @@ function stepParticles(){
         if(life[i]<=0){ set(x,y,Math.random()<0.25?SMOKE:EMPTY); if(get(x,y)===SMOKE) life[idx(x,y)]=40+rnd(60); continue; }
         // ignite neighbours
         for(const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]){ const n=get(x+dx,y+dy);
-          if((n===WOOD&&Math.random()<0.06)||(n===OIL&&Math.random()<0.25)){ set(x+dx,y+dy,FIRE); life[idx(x+dx,y+dy)]=30+rnd(50); } }
+          if((n===WOOD&&Math.random()<0.06)||(n===OIL&&Math.random()<0.25)||(n===POWDER&&Math.random()<0.7)){ set(x+dx,y+dy,FIRE); life[idx(x+dx,y+dy)]=30+rnd(50); }
+          else if(n===WATER&&Math.random()<0.08){ set(x+dx,y+dy,STEAM); life[idx(x+dx,y+dy)]=50+rnd(70); }
+          else if(n===ICE&&Math.random()<0.1){ set(x+dx,y+dy,WATER); } }
         if(get(x,y-1)===EMPTY&&Math.random()<0.6) swap(x,y,x,y-1);
-      } else if(v===SMOKE){
+      } else if(v===SMOKE||v===STEAM){
         const i=idx(x,y); life[i]--;
-        if(life[i]<=0){ set(x,y,EMPTY); continue; }
+        if(life[i]<=0){ set(x,y,v===STEAM&&Math.random()<0.4?WATER:EMPTY); continue; }
         if(get(x,y-1)===EMPTY) swap(x,y,x,y-1);
         else { const d=Math.random()<0.5?-1:1; if(get(x+d,y-1)===EMPTY) swap(x,y,x+d,y-1); }
       }
@@ -125,7 +136,7 @@ function paint(x,y){
     if(dx*dx+dy*dy>brush*brush) continue; const px=gx+dx, py=gy+dy; if(!inB(px,py)) continue;
     if(tool==='erase'){ set(px,py,EMPTY); continue; }
     const v=NAMES[tool]; if(v===undefined) continue;
-    if(tool==='wall'||tool==='wood'||Math.random()<0.5){ if(get(px,py)===EMPTY||tool==='fire'){ set(px,py,v); if(v===FIRE) life[idx(px,py)]=30+rnd(60); if(v===SMOKE) life[idx(px,py)]=50+rnd(80); } }
+    if(tool==='wall'||tool==='wood'||tool==='ice'||Math.random()<0.5){ if(get(px,py)===EMPTY||tool==='fire'){ set(px,py,v); if(v===FIRE) life[idx(px,py)]=30+rnd(60); if(v===SMOKE) life[idx(px,py)]=50+rnd(80); if(v===STEAM) life[idx(px,py)]=60+rnd(90); } }
   }
 }
 canvas.addEventListener('pointerdown',e=>{ const p=canvasPos(e); lastMouse=p;
@@ -151,19 +162,43 @@ function clearAll(){ grid=new Uint8Array(GW*GH); life=new Uint8Array(GW*GH); bod
 function frame(){ for(let x=0;x<GW;x++){ set(x,GH-1,WALL); set(x,GH-2,WALL);} for(let y=0;y<GH;y++){ set(0,y,WALL); set(GW-1,y,WALL);} }
 function fillRect(gx,gy,w,h,v){ for(let y=gy;y<gy+h;y++) for(let x=gx;x<gx+w;x++) set(x,y,v); }
 function disc(gx,gy,r,v){ for(let y=-r;y<=r;y++) for(let x=-r;x<=r;x++) if(x*x+y*y<=r*r) set(gx+x,gy+y,v); }
+// give every cell of material v in a rectangle a fresh lifetime (fire/steam placed by presets)
+function primeLife(x0,y0,x1,y1,v,base,span){ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(get(x,y)===v) life[idx(x,y)]=base+rnd(span); }
 
 const presets={
   aquarium(){ clearAll(); frame(); fillRect(2,GH-45,GW-4,42,WATER); fillRect(2,GH-8,GW-4,5,SAND); disc(40,GH-14,6,STONE); disc(190,GH-12,8,STONE); fillRect(110,GH-30,3,26,WOOD); spawnBody('ball',300,120); spawnBody('box',650,100); },
-  volcano(){ clearAll(); frame(); for(let i=0;i<70;i++){ fillRect(85+i,GH-3-i,70-i,1,STONE);} fillRect(118,GH-78,24,10,EMPTY); for(let i=0;i<300;i++) set(120+rnd(20),GH-80+rnd(8),FIRE), life[idx(120+rnd(20),GH-80)]=60;
+  volcano(){ clearAll(); frame(); for(let i=0;i<70;i++){ fillRect(85+i,GH-3-i,70-i,1,STONE);} fillRect(118,GH-78,24,10,EMPTY); for(let i=0;i<300;i++) set(120+rnd(20),GH-80+rnd(8),FIRE); primeLife(118,GH-82,142,GH-70,FIRE,50,50);
     for(let i=0;i<400;i++) set(20+rnd(60),10+rnd(10),SAND); spawnBody('box',820,80); spawnBody('ball',860,60); },
   playground(){ clearAll(); frame(); for(let i=0;i<60;i++) set(20+i,40+i,WALL); for(let i=0;i<60;i++) set(170+i,100-i,WALL); fillRect(90,90,50,4,WOOD); fillRect(90,60,4,34,WOOD); fillRect(136,60,4,34,WOOD);
     for(let i=0;i<5;i++) spawnBody('ball',80+i*40,30); spawnBody('box',700,60); spawnBody('box',760,60); spawnBody('box',730,20); },
   rain(){ clearAll(); frame(); fillRect(30,GH-22,60,20,WOOD); fillRect(160,GH-16,50,14,WOOD); for(let i=0;i<700;i++) set(rnd(GW),rnd(20),WATER); for(let i=0;i<120;i++){ const x=35+rnd(50),y=GH-24-rnd(4); set(x,y,FIRE); life[idx(x,y)]=50+rnd(50);} },
+  chain(){ clearAll(); frame();
+    // a wooden house on the right: an oil pool inside, roof on top; a gunpowder keg
+    // leans against its left wall, and the fuse runs under the wall into the oil
+    fillRect(168,GH-34,3,31,WOOD); fillRect(205,GH-34,3,31,WOOD); fillRect(166,GH-37,44,3,WOOD);
+    fillRect(171,GH-10,34,7,OIL);
+    // a five-row gunpowder fuse along the floor, lit at the left end: watch the chain reaction
+    fillRect(14,GH-3,174,1,POWDER); fillRect(14,GH-4,174,1,POWDER); fillRect(14,GH-5,174,1,POWDER);
+    fillRect(14,GH-6,174,1,POWDER); fillRect(14,GH-7,174,1,POWDER);
+    disc(162,GH-7,5,POWDER);
+    disc(16,GH-5,2,FIRE); primeLife(13,GH-8,19,GH-3,FIRE,50,40);
+    fillRect(2,GH-6,8,3,SAND);
+    spawnBody('box',760,80); spawnBody('ball',880,50); },
+  glacier(){ clearAll(); frame();
+    // a low ice ledge on two ice pillars, a campfire beneath it: fire melts the ice,
+    // drip by drip, while the pool on the right steams in the cold air
+    fillRect(28,GH-15,46,3,ICE); fillRect(28,GH-15,3,12,ICE); fillRect(71,GH-15,3,12,ICE); disc(51,GH-18,7,ICE);
+    disc(51,GH-5,5,WOOD); disc(51,GH-7,3,FIRE); primeLife(45,GH-11,57,GH-4,FIRE,120,80);
+    fillRect(120,GH-9,GW-122,6,WATER);
+    for(let i=0;i<120;i++) set(140+rnd(70),GH-20-rnd(8),STEAM); primeLife(135,GH-30,215,GH-18,STEAM,120,120);
+    spawnBody('ball',700,80); spawnBody('box',760,60); },
 };
 document.getElementById('preset-aquarium').addEventListener('click',presets.aquarium);
 document.getElementById('preset-volcano').addEventListener('click',presets.volcano);
 document.getElementById('preset-playground').addEventListener('click',presets.playground);
 document.getElementById('preset-rain').addEventListener('click',presets.rain);
+document.getElementById('preset-chain').addEventListener('click',presets.chain);
+document.getElementById('preset-glacier').addEventListener('click',presets.glacier);
 
 const pauseBtn=document.getElementById('btn-pause');
 function setPaused(p){ paused=p; pauseBtn.textContent=paused?'▶ Resume':'⏸ Pause'; document.getElementById('stat-state').textContent=paused?'Paused':'Running'; }
@@ -190,5 +225,7 @@ function loop(now){
     document.getElementById('stat-bodies').textContent='Bodies: '+bodies.length; }
   requestAnimationFrame(loop);
 }
-presets.playground();
+// a scene can be deep-linked: index.html#scene=chain (or volcano, glacier, aquarium, rain, playground)
+const startScene=(location.hash.match(/scene=(\w+)/)||[])[1];
+(presets[startScene]||presets.playground)();
 requestAnimationFrame(loop);
